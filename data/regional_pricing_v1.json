@@ -1,0 +1,1360 @@
+{
+ "meta": {
+  "title": "地域系光回線5社 料金データ 確定版（Mission 24：ユーザー決定反映）",
+  "created": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "status": "確定版データセット（サイト未実装・公開用ではない。サイトへの実装・公開は別途ユーザーの承認が必要）",
+  "basis": "各社公式サイト・公式PDFで確認できた金額のみ。未確認項目は null＋unverified に理由を記載。二次情報サイトの数字は不使用。金額はすべて税込",
+  "total_definition": "24か月総額 = 契約事務手数料 + 月額24か月積算（段階料金を月別展開） + 工事費総額 - 工事費割引（請求割引型のみ。割引スケジュールの各回が発生する利用月に置き、24か月窓内の分だけ差し引く） + 必須オプション月額×24。キャッシュバック・セット割・解約金は含めない",
+  "target_providers": [
+   "eo光",
+   "コミュファ光",
+   "ピカラ光",
+   "BBIQ",
+   "メガ・エッグ光"
+  ],
+  "record_count": 10,
+  "sources_base": [
+   "~/workspace/hikari-mission22/regional_pricing_draft.json",
+   "~/workspace/hikari-mission23/remaining-issues-prep.md",
+   "~/workspace/hikari-mission23/regional_pricing_addendum.json"
+  ],
+  "decisions_applied": [
+   {
+    "id": 1,
+    "date": "2026-12-06",
+    "option": "C",
+    "subject": "eo光マンション",
+    "decision": "掲載対象外（戸建てのみ掲載）",
+    "reason": "公式が『通常料金は物件ごとに異なります』と明記し、代表値・レンジの公式根拠がないため",
+    "data_expression": "mansion レコードは削除せず listing_status='excluded'、exclusion フィールドに理由と不採用の参考試算を保持。実装時はこのレコードを除外すること"
+   },
+   {
+    "id": 2,
+    "date": "2026-12-06",
+    "option": "A",
+    "subject": "BBIQマンション",
+    "decision": "レンジ表示で掲載（順位付け対象外）",
+    "reason": "月額が同一建物内の加入戸数で変動する公式仕様で、公式提示レンジから総額レンジを算出できるため",
+    "data_expression": "listing_status='listed_range'、ranking_eligible=false、calc_24mo_range に総額レンジ 77,880〜120,890円 と両端ケースの内訳を保持"
+   },
+   {
+    "id": 3,
+    "date": "2026-12-06",
+    "option": "C'",
+    "subject": "コミュファ光（戸建て／マンション）",
+    "decision": "本表の総額は工事費全額計上の現行値（戸建て172,370円／マンション145,970円）を維持し、工事費無料前提のシナリオA/Bを注記データとして併記",
+    "reason": "シナリオAは『オプション単体解約で工事費無料が取り消されない』前提に公式明記がなく、前提の異なる数字を本表の順位に使うべきでないため",
+    "data_expression": "calc_24mo は現行値のまま。free_construction_scenarios にシナリオA（戸建て124,850円／マンション98,450円）・シナリオB（戸建て142,450円／マンション116,050円）と前提・注意書きを格納"
+   }
+  ],
+  "listing_summary": {
+   "detached": "5社すべて掲載・順位付け対象（eo光、コミュファ光、ピカラ光、BBIQ、メガ・エッグ光）",
+   "mansion": "4社掲載（コミュファ光、ピカラ光、メガ・エッグ光＝単一総額で順位付け対象／BBIQ＝レンジ表示・順位付け対象外）、eo光は対象外"
+  },
+  "calc_summary": [
+   {
+    "provider": "eo光",
+    "housing": "detached",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 109897
+   },
+   {
+    "provider": "eo光",
+    "housing": "mansion",
+    "listing_status": "excluded",
+    "ranking_eligible": false
+   },
+   {
+    "provider": "コミュファ光",
+    "housing": "detached",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 172370,
+    "note_scenarios": {
+     "A": 124850,
+     "B": 142450
+    }
+   },
+   {
+    "provider": "コミュファ光",
+    "housing": "mansion",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 145970,
+    "note_scenarios": {
+     "A": 98450,
+     "B": 116050
+    }
+   },
+   {
+    "provider": "ピカラ光",
+    "housing": "detached",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 118800
+   },
+   {
+    "provider": "ピカラ光",
+    "housing": "mansion",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 89760
+   },
+   {
+    "provider": "BBIQ",
+    "housing": "detached",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 114070
+   },
+   {
+    "provider": "BBIQ",
+    "housing": "mansion",
+    "listing_status": "listed_range",
+    "ranking_eligible": false,
+    "total_24mo_range": [
+     77880,
+     120890
+    ]
+   },
+   {
+    "provider": "メガ・エッグ光",
+    "housing": "detached",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 127380
+   },
+   {
+    "provider": "メガ・エッグ光",
+    "housing": "mansion",
+    "listing_status": "listed",
+    "ranking_eligible": true,
+    "total_24mo": 100980
+   }
+  ]
+ },
+ "records": [
+  {
+   "provider": "eo光",
+   "plan_name": "eo光ネット1ギガコース（即割適用）",
+   "housing": "detached",
+   "monthly_fees": [
+    {
+     "fee": 3280,
+     "from_month": 1,
+     "to_month": 12,
+     "note": "新規申込・即割＋eo暮らしスタート割適用時（公式FAQ、キャンペーン期間2026年7月1日〜）。割引額2,220円/月。税込"
+    },
+    {
+     "fee": 5500,
+     "from_month": 13,
+     "to_month": null,
+     "note": "即割適用時の月額料金（キャンペーン適用外の通常料金、公式サポート）。3年目以降も同額、長割は別途申込制のため含まない。無線ルーター機能105円/月は任意オプションのため含まない。税込"
+    }
+   ],
+   "contract_fee": 3300,
+   "construction_fee": 29700,
+   "construction_discount": {
+    "monthly_amount": 1237,
+    "months": 24,
+    "discount_start_month": 2,
+    "note": "eo暮らしスタート割（標準工事費割引）：標準工事費分割支払代金と同額を毎月割引し実質無料。内訳は2カ月目1,249円、3〜25カ月目1,237円×23回＝合計29,700円。24か月窓内に入るのは2〜24カ月目の28,463円分で、残り1,237円は25カ月目に発生するため総額には含めない。分割期間中の解約時は残債を一括支払い。土日祝工事は別途費用あり（公式ページにより3,300円／5,500円の表記差あり）",
+    "first_discount_amount": 1249,
+    "discount_within_24mo": 28463
+   },
+   "construction_discount_type": "billing_discount_subtracted",
+   "construction_installments": 24,
+   "contract_months": 24,
+   "cancellation_fee": 5000,
+   "cashback": {
+    "amount": 10000,
+    "application_required": false,
+    "timing_months": 1,
+    "conditions_note": "現金キャッシュバックではなく商品券10,000円分。商品券プレゼントキャンペーン（申込期間2026-11-04〜2026-12-11）。指定窓口（eoサービスサイト、価格.com、eoインフォメーションデスク等）で新規申込し、申込月の6カ月後の月末までに利用開始が条件。別途、他社違約金補填（最大60,000円還元、要申請）は条件付き還元のため本フィールドには含めない",
+    "source": "official",
+    "times": 1
+   },
+   "cashback_note": "公式特典は現金ではなく商品券10,000円分",
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au / UQ mobile",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー／UQ mobile自宅セット割：eo光ネット＋eo光電話の契約が条件、スマホ側料金が最大1,100円/回線割引。プランにより割引額は異なる。別途 eo×mineoセット割はネット月額から330円/月（要申請、光電話不要）"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "大阪府",
+     "京都府",
+     "兵庫県",
+     "奈良県",
+     "滋賀県",
+     "和歌山県",
+     "福井県の一部"
+    ],
+    "area_check_url": "https://eonet.jp/home/service/net/area/"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://support.eonet.jp/usqa/r/433.html",
+     "checked": "2026-12-06",
+     "what": "ホームタイプ/メゾンタイプ月額料金表（1ギガコース即割5,500円）、即割は最低利用期間2年"
+    },
+    {
+     "url": "https://gofaq.eonet.jp/print/faq/36?category_id=247&site_domain=default",
+     "checked": "2026-12-06",
+     "what": "新規キャンペーン適用時の月額（1ギガコース最大1年間3,280円/月、即割＋eo暮らしスタート割）、契約事務手数料3,300円"
+    },
+    {
+     "url": "https://eonet.jp/sp/lp-l-kantan/",
+     "checked": "2026-12-06",
+     "what": "標準工事費29,700円は24回分割、同額を毎月割引（2カ月目1,249円、3〜25カ月目1,237円）、解約時残債一括"
+    },
+    {
+     "url": "https://gofaq.eonet.jp/faq/show/29?site_domain=default",
+     "checked": "2026-12-06",
+     "what": "最低利用期間・解約精算金（即割あり2年、1ギガコース5,000円）"
+    },
+    {
+     "url": "https://eonet.jp/campaign/detail/429.html",
+     "checked": "2026-12-06",
+     "what": "商品券10,000円分プレゼントキャンペーン（2026-11-04〜12-11、開通確認後1カ月程度で発送）"
+    },
+    {
+     "url": "https://eonet.jp/column/optical-line/eo-light-price-review.html",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー／UQ mobile自宅セット割（最大1,100円、eo光ネット＋eo光電話が条件）、mineoセット割330円"
+    },
+    {
+     "url": "https://eonet.jp/home/service/net/area/",
+     "checked": "2026-12-06",
+     "what": "提供エリア（近畿2府4県＋福井県の一部）およびエリア検索ページ"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "解約精算金の税込表記: 公式FAQ（gofaq）は5,000円だが、support.eonet.jpの2026/10/01更新ページでは4,546円（税抜相当額）と表記が分かれるため、税込5,000円を採用しつつ要再確認",
+    "ブロードバンドユニバーサルサービス料: 1契約回線ごとに別途必要と公式明記されているが、金額は制度連動で固定額を公式ページで確認できなかったため monthly_fees / mandatory_options に含めていない",
+    "土日祝工事の追加費用: 公式ページにより3,300円と5,500円の両表記があり確定できなかった（標準・平日工事を前提とする本レコードには影響なし）"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 109897,
+    "monthly_average": 4579.0,
+    "basis": "新規キャンペーン（eo暮らしスタート割）適用前提。商品券10,000円分は総額に含めない（定義どおり）",
+    "breakdown": {
+     "contract_fee": 3300,
+     "monthly_fees_24mo": 105360,
+     "construction_fee": 29700,
+     "construction_discount_24mo": -28463,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true
+  },
+  {
+   "provider": "eo光",
+   "plan_name": "eo光ネット1ギガコース",
+   "housing": "mansion",
+   "monthly_fees": null,
+   "contract_fee": 3300,
+   "construction_fee": 0,
+   "construction_discount": null,
+   "construction_discount_type": "upfront_free",
+   "construction_installments": null,
+   "contract_months": 12,
+   "cancellation_fee": null,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au / UQ mobile",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー／UQ mobile自宅セット割：eo光ネット＋eo光電話の契約が条件、スマホ側料金が最大1,100円/回線割引。別途 eo×mineoセット割はネット月額から330円/月（要申請）"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "大阪府",
+     "京都府",
+     "兵庫県",
+     "奈良県",
+     "滋賀県",
+     "和歌山県",
+     "福井県の一部"
+    ],
+    "area_check_url": "https://eonet.jp/home/service/net/area/"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://eonet.jp/sp/mansion-pickup/",
+     "checked": "2026-12-06",
+     "what": "マンションタイプ：最大3カ月間0円/月（3カ月割、物件により適用されない場合あり）、標準工事費無料（平日のみ）、別途契約事務手数料3,300円、通常料金は物件ごとに異なる"
+    },
+    {
+     "url": "https://gofaq.eonet.jp/faq/show/29?site_domain=default",
+     "checked": "2026-12-06",
+     "what": "マンションタイプ最低利用期間1年、解約精算金は月額基本料金から990円を差し引いた金額"
+    },
+    {
+     "url": "https://support.eonet.jp/download/contract/pdf/manshion_member01.pdf",
+     "checked": "2026-12-06",
+     "what": "マンションタイプ会員規約：標準月額は税込5,610円だが『マンションごとに個別の契約により提供料金が定められている場合は個別規定による』との但し書き"
+    },
+    {
+     "url": "https://eonet.jp/home/service/net/area/",
+     "checked": "2026-12-06",
+     "what": "提供エリア（近畿2府4県＋福井県の一部）。マンションは導入済みマンション検索で建物ごとに料金確認が必要"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "monthly_fees: マンション向けプランは存在するが、公式に『通常料金は物件ごとに異なります』と明記され、導入済みマンション検索で建物ごとに確認する方式のため、単一の月額を確定できない。会員規約の標準額5,610円は個別契約優先の但し書き付きのため不採用。3カ月割による最大3カ月間0円も『物件によっては適用されません』との条件付き",
+    "cancellation_fee: 公式は『月額基本料金から990円を差し引いた金額』という計算式のみで、月額自体が建物ごとに異なるため金額を確定できない",
+    "cashback: マンションタイプを対象とする現行の公式キャッシュバック／商品券キャンペーンは公式サイトで確認できなかったため null",
+    "ブロードバンドユニバーサルサービス料: 別途必要だが金額を公式ページで確認できなかったため含めていない"
+   ],
+   "calc_blockers": [
+    "monthly_fees が建物ごとに異なり公式に単一額を確定できないため24か月総額は計算不可"
+   ],
+   "record_status": "final_excluded",
+   "listing_status": "excluded",
+   "listing_note": "掲載対象外（ユーザー決定 2026-12-06、C案採用）。eo光はマンションを掲載せず戸建てのみ掲載し、本レコードは実装時に除外すること。理由：公式が『通常料金は物件ごとに異なります』と明記し、代表値・レンジのいずれについても公式根拠がないため",
+   "exclusion": {
+    "excluded": true,
+    "decided": "2026-12-06",
+    "decision": "C案（マンション対象外・戸建てのみ掲載）",
+    "reason": "公式が『通常料金は物件ごとに異なります』と明記。会員規約の標準月額5,610円は個別契約優先の但し書き付きで代表値として置けず、公式提示のレンジも存在しないため、金額を確定できない",
+    "reference_calcs_not_adopted": [
+     {
+      "label": "規約標準額5,610円を仮置きした1ギガ参考試算（Mission 23 試算B）",
+      "total_24mo": 137940,
+      "note": "代表値ではないため不採用。順位付け・掲載には使用しない"
+     },
+     {
+      "label": "VDSL方式・モデムレンタルプランの通常額試算（Mission 23 試算A）",
+      "total_24mo": 101824,
+      "note": "100M相当であり1ギガ比較の対象外のため不採用"
+     }
+    ]
+   },
+   "ranking_eligible": false
+  },
+  {
+   "provider": "コミュファ光",
+   "plan_name": "ホーム1G（プロバイダ一体型・スタート割適用）",
+   "housing": "detached",
+   "monthly_fees": [
+    {
+     "fee": 5170,
+     "from_month": 1,
+     "to_month": null,
+     "note": "税込。通常月額5,720円からスタート割で550円割引し5,170円。スタート割は開通翌月より24カ月目まで550円割引、25カ月目からは長期継続割引（同じく550円割引）へ自動切替のため金額は変わらない。別途ブロードバンドユニバーサルサービス料が必要。任意の代替キャンペーン『1年間980円キャンペーン』（12カ月間 月額980円、併用不可条件あり）は本レコードの月額には採用していない"
+    }
+   ],
+   "contract_fee": 770,
+   "contract_fee_note": "初期費用0円キャンペーン適用時は0円になり得るが、本レコードは割引前の770円を採用",
+   "construction_fee": 47520,
+   "construction_note": "光ネット工事費47,520円。スタート割対象メニュー＋安心サポートPlus同時申込で当初無料（upfront_free）。無料適用時は解約月に応じて47,520円から月1,980円ずつ低減した額が解約時に請求される（請求割引型ではない）。本レコードの24か月総額は無料条件を適用しない前提で工事費全額を計上（無料条件に必要な安心サポートPlusの月額が公式詳細ページ本文で確認できなかったため）【Mission 24・C'決定】本表の総額は工事費全額計上を維持。工事費無料前提の試算（シナリオA/B）は free_construction_scenarios に注記データとして併記する",
+   "construction_discount": null,
+   "construction_discount_type": "upfront_free_conditional",
+   "construction_installments": null,
+   "contract_months": 24,
+   "cancellation_fee": 5170,
+   "cashback": {
+    "amount": 3000,
+    "application_required": true,
+    "timing_months": 1,
+    "conditions_note": "WEB限定キャッシュバックキャンペーン3。ホーム1G（スタート割）と『コミュファ光1年間980円キャンペーン』または『光ネット6カ月割』の同時申込＋利用開始が条件（ホーム10Gは10,000円）。本レコードの標準月額（スタート割のみ）だけでは対象にならない点に注意。光乗りかえキャンペーン2・光ネット3年割とは併用不可。受取にはMyコミュファのログインID登録（開通翌月5日まで、未登録は権利喪失）と申込時の携帯電話番号登録が必要。開通翌月末までに通知メール、CASH POSTで送金",
+    "source": "official",
+    "times": 1
+   },
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー。コミュファ光『光ネット＋光電話』（光電話は別途550円/月）の契約と申込が必要。割引額はau料金プランにより550円/月または1,100円/月、最大10回線まで。UQ mobile『自宅セット割 インターネットコース』もあり最大1,100円/月（同じく光ネット＋光電話と申込が必要）"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "愛知県",
+     "岐阜県",
+     "三重県",
+     "静岡県",
+     "長野県"
+    ],
+    "area_check_url": "https://area.commufa.jp/commufa/map/index.asp?option=portal&jutaku=ko"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.commufa.jp/services",
+     "checked": "2026-12-06",
+     "what": "戸建て一体型月額：ホーム1G通常5,720円→スタート割適用5,170円。提供エリアとして愛知・岐阜・三重・静岡・長野の5県を掲載"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/internet",
+     "checked": "2026-12-06",
+     "what": "スタート割（2年）は開通翌月〜24カ月目まで550円割引、期間内解約は月額1カ月分の契約解除料、25カ月目から長期継続割引へ自動切替。スタート割対象メニュー＋安心サポートPlus同時申込で光ネット工事費無料"
+    },
+    {
+     "url": "https://www.commufa.jp/services/mansion",
+     "checked": "2026-12-06",
+     "what": "初期費用：光ネット工事費は上記条件で無料、それ以外は47,520円、契約事務手数料770円（税込表記）"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/cancelcost",
+     "checked": "2026-12-06",
+     "what": "2026年10月1日以降申込・スタート割2年の場合、解約時に請求される工事費は47,520円から毎月1,980円ずつ低減し25カ月目以降なし（工事費無料の解約時逓減請求）"
+    },
+    {
+     "url": "https://www.commufa.jp/cp/web03",
+     "checked": "2026-12-06",
+     "what": "WEB限定キャッシュバックキャンペーン3：ホーム1G＋1年間980円キャンペーンまたは光ネット6カ月割で3,000円、開通翌月末までにMyコミュファログインIDへ通知メール、CASH POSTで送金"
+    },
+    {
+     "url": "https://www.commufa.jp/cp/initialcost",
+     "checked": "2026-12-06",
+     "what": "初期費用0円キャンペーン：スタート割対象メニューの新規申込で契約事務手数料770円等を割引"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/smartvalue",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー：光ネット＋光電話でauスマホ料金がプランにより550円/月または1,100円/月割引、申込必要、最大10回線"
+    },
+    {
+     "url": "https://area.commufa.jp/commufa/map/index.asp?option=portal&jutaku=ko",
+     "checked": "2026-12-06",
+     "what": "公式サービスエリア検索ページ（郵便番号・住所から検索）"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "construction_installments: 公式ページに工事費47,520円の分割払い回数の記載が確認できなかったため null（工事費無料条件を満たさない場合の支払方法は公式未確認）",
+    "mandatory_options／工事費無料の前提: 【Mission 23 で解消】安心サポートPlusの月額880円（税込）は公式規程PDF（2025年2月1日版）で確認済み。ただし92日経過後の単体解約で工事費無料が取り消されない旨の公式明記はなく、シナリオAはその前提付きの注記扱い（free_construction_scenarios 参照）",
+    "cashback.timing_months: 公式は『開通翌月末までに通知メール送付』までで、実際の振込完了月は受取手続き（メール送信日から45日以内）依存のため、通知時期ベースで1カ月目と記載",
+    "ブロードバンドユニバーサルサービス料: 別途必要と公式明記されるが金額を公式ページで確認できなかったため含めていない"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 172370,
+    "monthly_average": 7182.1,
+    "basis": "工事費無料条件（安心サポートPlus同時申込）を適用しない前提の現行値（C'決定により本表はこの値を維持）。安心サポートPlusの月額880円は Mission 23 で公式規程PDFにより確認済み。工事費無料前提の総額はシナリオA 124850円／シナリオB 142450円（free_construction_scenarios に注記として併記、順位には使用しない）",
+    "breakdown": {
+     "contract_fee": 770,
+     "monthly_fees_24mo": 124080,
+     "construction_fee": 47520,
+     "construction_discount_24mo": 0,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true,
+   "listing_note": "本表の24か月総額は工事費47,520円を全額計上した現行値を維持（ユーザー決定 2026-12-06、C'採用）。工事費無料前提のシナリオA/Bは free_construction_scenarios に注記データとして併記する",
+   "free_construction_scenarios": {
+    "note_type": "注記データ（本表の総額・順位には使用しない）",
+    "decided": "2026-12-06",
+    "decision": "C'（現行総額のまま、注記で両シナリオ提示）",
+    "condition_summary": "スタート割対象メニューの契約かつ安心サポートPlus（月額880円・税込）の同時申込で光ネット工事費47,520円が無料。同時申込時は提供開始日から92日目を含む料金月まで月額無償（実質約3か月無料）、最低利用期間92日、期間内解約は解除料880円",
+    "mandatory_option": {
+     "name": "安心サポートPlus",
+     "monthly_fee": 880,
+     "free_period": "光ネットと同時申込の場合、提供開始日から起算して92日目を含む料金月までの月額料金は無償（実質約3か月間無料）",
+     "minimum_use_period_days": 92,
+     "early_cancellation_fee": 880,
+     "initial_fee": "初回契約は無料（解約後の再申込は1,100円）",
+     "billing_start": "サービス開始日の翌月から請求",
+     "sources": [
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/-/media/Project/commufa/commufa/files/policy/history/pdf/rules/asupportplus_agreement/asupportplus_agreement_20250201.pdf",
+       "what": "安心サポートPlusご利用規程（2025年2月1日）：月額880円（税込）、同時申込時の92日目を含む料金月までの無償、最低利用期間92日、解除料880円、初期費用は初回無料"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/option/ansinplus",
+       "what": "オプション詳細ページ：サービス内容（4要素）。本文テキストでは料金表示が取得できなかった"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/discount/internet",
+       "what": "スタート割対象メニュー＋安心サポートPlus同時申込で光ネット工事費無料。土日祝工事派遣料3,300円は無料適用時も発生、12/29〜1/3の工事は対象外"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/mansion",
+       "what": "初期費用欄：同時申込で工事費『無料』、上記以外は47,520円"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/discount/cancelcost",
+       "what": "工事費無料適用時に光ネットを解約した場合、47,520円から月1,980円ずつ低減した額を一括請求（25か月目以降なし）。2026年10月1日以降申込分"
+      }
+     ]
+    },
+    "scenario_a": {
+     "id": "A_minimum_period_only",
+     "label": "最低利用期間（92日）経過後に安心サポートPlusを解約",
+     "total_24mo": 124850,
+     "monthly_average": 5202.1,
+     "mandatory_option_cost_24mo": 0,
+     "diff_vs_current": -47520,
+     "breakdown": {
+      "construction_fee": 0,
+      "contract_fee": 770,
+      "mandatory_options_24mo": 0,
+      "monthly_fees_24mo": 124080
+     },
+     "basis": "加入期間がすべて無料期間（92日目を含む料金月まで）内に収まるためオプション費用0円、解除料も発生しない。前提として『92日経過後の単体解約で工事費無料が取り消されない』ことが必要だが、公式に明記はない（取り消し条項も確認できていない）",
+     "caveat": "前提注意：『92日経過後の安心サポートPlus単体解約で工事費無料が取り消されない』ことは公式に明記がない（取り消し条項も確認できていない）。掲載時はこの前提を必ず注記すること"
+    },
+    "scenario_b": {
+     "id": "B_keep_24mo",
+     "label": "安心サポートPlusを24か月継続加入",
+     "total_24mo": 142450,
+     "monthly_average": 5935.4,
+     "mandatory_option_cost_24mo": 17600,
+     "diff_vs_current": -29920,
+     "breakdown": {
+      "construction_fee": 0,
+      "contract_fee": 770,
+      "mandatory_options_24mo": 17600,
+      "monthly_fees_24mo": 124080
+     },
+     "basis": "課金月は24か月窓内で2〜24か月目の23か月、うち無料3か月を除く有料20か月×880円＝17,600円。利用開始日の暦上の位置により±1か月（±880円）変動し得る",
+     "caveat": "オプション費用は規程の課金ルール（開始翌月課金・約3か月無料）ベースの試算。利用開始日の暦上の位置により±880円変動し得る"
+    },
+    "common_caveat": "どちらのシナリオでも、24か月以内に光ネット自体を解約した場合は工事費47,520円から月1,980円ずつ低減した額が別途請求される（2026年10月1日以降申込分）。総額の定義どおり解約金類は総額に含めない",
+    "unverified": [
+     "安心サポートPlus規程（2025年2月1日版）より新しい料金改定文書が公式にあるかは未確認",
+     "訪問サポート割引の割引率が現行オプションページ（作業料金5割引）と規程（2割免除）で食い違う",
+     "92日経過後のオプション単体解約がスタート割・長期継続割引に影響するかは公式明記なし"
+    ]
+   }
+  },
+  {
+   "provider": "コミュファ光",
+   "plan_name": "マンションF1G（プロバイダ一体型・スタート割適用、棟内光ファイバー方式）",
+   "housing": "mansion",
+   "monthly_fees": [
+    {
+     "fee": 4070,
+     "from_month": 1,
+     "to_month": null,
+     "note": "税込。通常月額4,620円からスタート割で550円割引し4,070円。スタート割は開通翌月より24カ月目まで550円割引、25カ月目からは長期継続割引（同じく550円割引）へ自動切替のため金額は変わらない。棟内VDSL方式・棟内LAN方式の100Mメニューも同額。別途ブロードバンドユニバーサルサービス料が必要。建物に導入されている方式によって選べるメニューが決まる"
+    }
+   ],
+   "contract_fee": 770,
+   "contract_fee_note": "初期費用0円キャンペーン適用時は0円になり得るが、本レコードは割引前の770円を採用",
+   "construction_fee": 47520,
+   "construction_note": "光ネット工事費47,520円。スタート割対象メニュー＋安心サポートPlus同時申込で当初無料（upfront_free）。無料適用時は解約月に応じて逓減請求あり。本レコードの24か月総額は無料条件を適用しない前提で工事費全額を計上【Mission 24・C'決定】本表の総額は工事費全額計上を維持。工事費無料前提の試算（シナリオA/B）は free_construction_scenarios に注記データとして併記する",
+   "construction_discount": null,
+   "construction_discount_type": "upfront_free_conditional",
+   "construction_installments": null,
+   "contract_months": 24,
+   "cancellation_fee": 4070,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー。コミュファ光『光ネット＋光電話』（光電話は別途550円/月）の契約と申込が必要。割引額はau料金プランにより550円/月または1,100円/月、最大10回線まで。UQ mobile自宅セット割もあり最大1,100円/月"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "愛知県",
+     "岐阜県",
+     "三重県",
+     "静岡県",
+     "長野県"
+    ],
+    "area_check_url": "https://area.commufa.jp/commufa/map/index.asp?option=portal&jutaku=ko"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.commufa.jp/services/mansion",
+     "checked": "2026-12-06",
+     "what": "集合住宅一体型月額：棟内光ファイバー方式1G 4,620円→スタート割4,070円。VDSL/LAN方式も同額。初期費用は光ネット工事費47,520円（条件で無料）、契約事務手数料770円。スタート割期間内解約は月額1カ月分の契約解除料と逓減した工事費を請求"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/internet",
+     "checked": "2026-12-06",
+     "what": "スタート割（2年）の割引期間・契約解除料・長期継続割引への自動切替、工事費無料の条件"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/cancelcost",
+     "checked": "2026-12-06",
+     "what": "工事費無料適用時の解約時工事費請求額は47,520円から毎月1,980円ずつ低減、25カ月目以降なし"
+    },
+    {
+     "url": "https://www.commufa.jp/cp/web03",
+     "checked": "2026-12-06",
+     "what": "WEB限定キャッシュバックキャンペーン3の対象はホーム1G/ホーム10Gのみで、マンション向けの公式キャッシュバックは確認できなかったため cashback は null"
+    },
+    {
+     "url": "https://www.commufa.jp/services/discount/smartvalue",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー：光ネット＋光電話でauスマホ料金がプランにより550円/月または1,100円/月割引"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "construction_installments: 公式ページに工事費47,520円の分割払い回数の記載が確認できなかったため null",
+    "mandatory_options／工事費無料の前提: 【Mission 23 で解消】安心サポートPlusの月額880円（税込）は公式規程PDF（2025年2月1日版）で確認済み。ただし92日経過後の単体解約で工事費無料が取り消されない旨の公式明記はなく、シナリオAはその前提付きの注記扱い（free_construction_scenarios 参照）",
+    "area.area_check_url: 戸建て用エリア検索URLを記載。マンションは公式集合住宅ページ内の『マンション検索』で導入有無を確認する導線であり、専用検索URLは特定できなかった",
+    "ブロードバンドユニバーサルサービス料: 別途必要だが金額を公式ページで確認できなかったため含めていない"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 145970,
+    "monthly_average": 6082.1,
+    "basis": "工事費無料条件（安心サポートPlus同時申込）を適用しない前提の現行値（C'決定により本表はこの値を維持）。安心サポートPlusの月額880円は Mission 23 で公式規程PDFにより確認済み。工事費無料前提の総額はシナリオA 98450円／シナリオB 116050円（free_construction_scenarios に注記として併記、順位には使用しない）",
+    "breakdown": {
+     "contract_fee": 770,
+     "monthly_fees_24mo": 97680,
+     "construction_fee": 47520,
+     "construction_discount_24mo": 0,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true,
+   "listing_note": "本表の24か月総額は工事費47,520円を全額計上した現行値を維持（ユーザー決定 2026-12-06、C'採用）。工事費無料前提のシナリオA/Bは free_construction_scenarios に注記データとして併記する",
+   "free_construction_scenarios": {
+    "note_type": "注記データ（本表の総額・順位には使用しない）",
+    "decided": "2026-12-06",
+    "decision": "C'（現行総額のまま、注記で両シナリオ提示）",
+    "condition_summary": "スタート割対象メニューの契約かつ安心サポートPlus（月額880円・税込）の同時申込で光ネット工事費47,520円が無料。同時申込時は提供開始日から92日目を含む料金月まで月額無償（実質約3か月無料）、最低利用期間92日、期間内解約は解除料880円",
+    "mandatory_option": {
+     "name": "安心サポートPlus",
+     "monthly_fee": 880,
+     "free_period": "光ネットと同時申込の場合、提供開始日から起算して92日目を含む料金月までの月額料金は無償（実質約3か月間無料）",
+     "minimum_use_period_days": 92,
+     "early_cancellation_fee": 880,
+     "initial_fee": "初回契約は無料（解約後の再申込は1,100円）",
+     "billing_start": "サービス開始日の翌月から請求",
+     "sources": [
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/-/media/Project/commufa/commufa/files/policy/history/pdf/rules/asupportplus_agreement/asupportplus_agreement_20250201.pdf",
+       "what": "安心サポートPlusご利用規程（2025年2月1日）：月額880円（税込）、同時申込時の92日目を含む料金月までの無償、最低利用期間92日、解除料880円、初期費用は初回無料"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/option/ansinplus",
+       "what": "オプション詳細ページ：サービス内容（4要素）。本文テキストでは料金表示が取得できなかった"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/discount/internet",
+       "what": "スタート割対象メニュー＋安心サポートPlus同時申込で光ネット工事費無料。土日祝工事派遣料3,300円は無料適用時も発生、12/29〜1/3の工事は対象外"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/mansion",
+       "what": "初期費用欄：同時申込で工事費『無料』、上記以外は47,520円"
+      },
+      {
+       "checked": "2026-12-06",
+       "url": "https://www.commufa.jp/services/discount/cancelcost",
+       "what": "工事費無料適用時に光ネットを解約した場合、47,520円から月1,980円ずつ低減した額を一括請求（25か月目以降なし）。2026年10月1日以降申込分"
+      }
+     ]
+    },
+    "scenario_a": {
+     "id": "A_minimum_period_only",
+     "label": "最低利用期間（92日）経過後に安心サポートPlusを解約",
+     "total_24mo": 98450,
+     "monthly_average": 4102.1,
+     "mandatory_option_cost_24mo": 0,
+     "diff_vs_current": -47520,
+     "breakdown": {
+      "construction_fee": 0,
+      "contract_fee": 770,
+      "mandatory_options_24mo": 0,
+      "monthly_fees_24mo": 97680
+     },
+     "basis": "戸建てシナリオAと同一前提",
+     "caveat": "前提注意：『92日経過後の安心サポートPlus単体解約で工事費無料が取り消されない』ことは公式に明記がない（取り消し条項も確認できていない）。掲載時はこの前提を必ず注記すること"
+    },
+    "scenario_b": {
+     "id": "B_keep_24mo",
+     "label": "安心サポートPlusを24か月継続加入",
+     "total_24mo": 116050,
+     "monthly_average": 4835.4,
+     "mandatory_option_cost_24mo": 17600,
+     "diff_vs_current": -29920,
+     "breakdown": {
+      "construction_fee": 0,
+      "contract_fee": 770,
+      "mandatory_options_24mo": 17600,
+      "monthly_fees_24mo": 97680
+     },
+     "basis": "戸建てシナリオBと同一前提",
+     "caveat": "オプション費用は規程の課金ルール（開始翌月課金・約3か月無料）ベースの試算。利用開始日の暦上の位置により±880円変動し得る"
+    },
+    "common_caveat": "どちらのシナリオでも、24か月以内に光ネット自体を解約した場合は工事費47,520円から月1,980円ずつ低減した額が別途請求される（2026年10月1日以降申込分）。総額の定義どおり解約金類は総額に含めない",
+    "unverified": [
+     "安心サポートPlus規程（2025年2月1日版）より新しい料金改定文書が公式にあるかは未確認",
+     "訪問サポート割引の割引率が現行オプションページ（作業料金5割引）と規程（2割免除）で食い違う",
+     "92日経過後のオプション単体解約がスタート割・長期継続割引に影響するかは公式明記なし"
+    ]
+   }
+  },
+  {
+   "provider": "ピカラ光",
+   "plan_name": "ピカラ光ねっと 1G ホームタイプ（ステップ2コース）",
+   "housing": "detached",
+   "monthly_fees": [
+    {
+     "fee": 4950,
+     "from_month": 1,
+     "to_month": 24,
+     "note": "公式ホームタイプページ：ステップ2コース（長期割引）1〜2年目 4,500円［税込4,950円］。24か月窓は1〜2年目の料金で全期間同一。3〜4年目 4,840円、5〜6年目 4,730円、7年目以降 4,620円（窓外）。通常基本料は5,720円。回線使用料＋プロバイダー料金込み"
+    }
+   ],
+   "contract_fee": 0,
+   "construction_fee": 0,
+   "construction_note": "公式ホームタイプページに「初期費用が無料」と表示されており、新規契約時の初期費用（事務手数料・標準工事費）は0円。標準工事費の金額表そのものは公式ページの可視範囲になし。宅内工事費 税込24,200円（回線終端装置7,700円＋配線16,500円）は最低利用期間内（24か月未満）の解約時に月数に応じて逓減精算されるもので、24か月継続利用では精算なしのため総額には計上しない",
+   "construction_discount": null,
+   "construction_discount_type": null,
+   "construction_installments": null,
+   "contract_months": 24,
+   "cancellation_fee": 4950,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "公式au/UQページ：ピカラ光でんわセット（光ねっと＋光でんわ）契約が条件で、auスマホ料金が最大1,100円/月（税込）割引、申込翌月以降適用、プランにより割引額は異なる。適用すると長期割引はフラットコース（戸建て税込5,940円／光でんわ込み）に変更となる"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "徳島県",
+     "香川県",
+     "愛媛県",
+     "高知県"
+    ],
+    "area_check_url": null
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.pikara.jp/net/home.html",
+     "checked": "2026-12-06",
+     "what": "ステップ2コース段階料金（ホームタイプ）：通常5,720円、1〜2年目4,950円、3〜4年目4,840円、5〜6年目4,730円、7年目以降4,620円（税込）。「初期費用が無料」表示"
+    },
+    {
+     "url": "https://www.pikara.jp/net/attention.html",
+     "checked": "2026-12-06",
+     "what": "最低利用期間2年、解約金＝解約月の基本利用料相当額、宅内工事費の解約時精算表（最大税込24,200円、月数で逓減し24か月以降は精算なし）、再契約時の初期費用3,300円（税込）例外"
+    },
+    {
+     "url": "https://www.pikara.jp/lp/2502_hikari_ser/index.html",
+     "checked": "2026-12-06",
+     "what": "公式サイト限定 新規応援キャンペーン：2025年10月1日〜終了日未定、開通月＋最大5か月無料（合計最大6か月）"
+    },
+    {
+     "url": "https://www.pikara.jp/cp/au-uq.html",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー最大1,100円/月（税込）、フラットコース戸建て税込5,940円（光でんわセット）"
+    },
+    {
+     "url": "https://www.stnet.co.jp/cmmn/oshirase/comparisontable_pikaranet_20260120.pdf",
+     "checked": "2026-12-06",
+     "what": "公式約款料金表：プラン1（ホーム）1Gb/s通常基本料 税込5,720円"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "contract_fee / construction_fee の別項目内訳：公式FAQのアコーディオン回答を開いて確認できていないため、「初期費用が無料（通常0円）」の表示を根拠に両項目を0円と記録。再契約時の初期費用3,300円（税込）は注意事項ページで確認済み",
+    "campaign の細目：新規応援キャンペーンの併用不可条件・終了条件等のFAQ詳細は未確認",
+    "約款PDF内の料金表：PDFビューアで表紙・目次までしか確認できず、料金表ページの個別検証は未了（HTML公式ページの金額を採用）"
+   ],
+   "record_status": "final",
+   "campaign": {
+    "name": "ピカラ公式サイト限定 ピカラ光ねっと新規応援キャンペーン",
+    "months_free": 6,
+    "note": "2025年10月1日〜終了日未定。公式サイトからの新規契約で、開通月1か月無料＋さらに最大5か月無料（合計最大6か月）。光でんわ・オプションの月額基本料も対象。条件付きキャンペーンのため24か月総額には含めない",
+    "source": "https://www.pikara.jp/lp/2502_hikari_ser/index.html"
+   },
+   "calc_24mo": 118800,
+   "calc_note": "24か月総額＝事務手数料0円＋月額4,950円×24か月＋工事費0円＝118,800円。キャンペーンの最大6か月無料は条件付きのため含めない（適用時は月額分が最大29,700円下がる）。宅内工事費は24か月継続で精算なし",
+   "listing_status": "listed",
+   "ranking_eligible": true
+  },
+  {
+   "provider": "ピカラ光",
+   "plan_name": "ピカラ光ねっと 1G マンションタイプ（ステップ2コース）",
+   "housing": "mansion",
+   "monthly_fees": [
+    {
+     "fee": 3740,
+     "from_month": 1,
+     "to_month": 24,
+     "note": "公式マンションタイプページ：ステップ2コース（長期割引）1〜4年目 3,400円［税込3,740円］。24か月窓は1〜4年目の料金で全期間同一。5年目以降 3,608円（窓外）。通常基本料は4,400円"
+    }
+   ],
+   "contract_fee": 0,
+   "construction_fee": 0,
+   "construction_note": "公式ページに「初期費用が無料」と表示されており、新規契約時の初期費用（事務手数料・標準工事費）は0円。宅内工事費 税込24,200円は最低利用期間内（24か月未満）の解約時に月数に応じて逓減精算されるもので、24か月継続利用では精算なしのため総額には計上しない",
+   "construction_discount": null,
+   "construction_discount_type": null,
+   "construction_installments": null,
+   "contract_months": 24,
+   "cancellation_fee": 3740,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "公式au/UQページ：ピカラ光でんわセット契約が条件で、auスマホ料金が最大1,100円/月（税込）割引。適用するとフラットコース（集合住宅 税込4,620円／光でんわ込み）に変更となる"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "徳島県",
+     "香川県",
+     "愛媛県",
+     "高知県"
+    ],
+    "area_check_url": null
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.pikara.jp/net/mansion.html",
+     "checked": "2026-12-06",
+     "what": "ステップ2コース段階料金（マンションタイプ）：通常4,400円、1〜4年目3,740円、5年目以降3,608円（税込）。「初期費用が無料」表示"
+    },
+    {
+     "url": "https://www.pikara.jp/net/attention.html",
+     "checked": "2026-12-06",
+     "what": "最低利用期間2年、解約金＝解約月の基本利用料相当額、宅内工事費の解約時精算表（最大税込24,200円、月数で逓減し24か月以降は精算なし）"
+    },
+    {
+     "url": "https://www.pikara.jp/lp/2502_hikari_ser/index.html",
+     "checked": "2026-12-06",
+     "what": "公式サイト限定 新規応援キャンペーン：2025年10月1日〜終了日未定、開通月＋最大5か月無料（合計最大6か月）"
+    },
+    {
+     "url": "https://www.pikara.jp/cp/au-uq.html",
+     "checked": "2026-12-06",
+     "what": "集合住宅向けフラットコース 税込4,620円、auスマートバリュー最大1,100円/月"
+    },
+    {
+     "url": "https://www.stnet.co.jp/cmmn/oshirase/comparisontable_pikaranet_20260120.pdf",
+     "checked": "2026-12-06",
+     "what": "公式約款料金表：プラン2-1（マンションオール光タイプ）1Gb/s 税込4,400円"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "contract_fee / construction_fee の別項目内訳：公式FAQのアコーディオン回答を開いて確認できていないため、「初期費用が無料（通常0円）」の表示を根拠に両項目を0円と記録",
+    "campaign の細目：新規応援キャンペーンの併用不可条件・終了条件等のFAQ詳細は未確認",
+    "約款PDF内の料金表：PDFビューアで表紙・目次までしか確認できず、料金表ページの個別検証は未了（HTML公式ページの金額を採用）"
+   ],
+   "record_status": "final",
+   "campaign": {
+    "name": "ピカラ公式サイト限定 ピカラ光ねっと新規応援キャンペーン",
+    "months_free": 6,
+    "note": "2025年10月1日〜終了日未定。公式サイトからの新規契約で、開通月1か月無料＋さらに最大5か月無料（合計最大6か月）。条件付きキャンペーンのため24か月総額には含めない",
+    "source": "https://www.pikara.jp/lp/2502_hikari_ser/index.html"
+   },
+   "calc_24mo": 89760,
+   "calc_note": "24か月総額＝事務手数料0円＋月額3,740円×24か月＋工事費0円＝89,760円。キャンペーンの最大6か月無料は条件付きのため含めない（適用時は月額分が最大22,440円下がる）",
+   "listing_status": "listed",
+   "ranking_eligible": true
+  },
+  {
+   "provider": "BBIQ",
+   "plan_name": "1ギガコース ホームタイプ（BBIQつづけて割適用）",
+   "housing": "detached",
+   "monthly_fees": [
+    {
+     "fee": 0,
+     "from_month": 1,
+     "to_month": 1,
+     "note": "開通月無料。税込"
+    },
+    {
+     "fee": 2970,
+     "from_month": 2,
+     "to_month": 12,
+     "note": "税込。公式料金ページ提示の『Web・電話申込限定料金（2027/1/28申込まで）』。基本料6,380円から月額料金割引キャンペーン1,100円（開通翌月から11ヵ月）＋ギガスタート割1,430円（開通翌月から11ヵ月）＋つづけて割550円＋九電グループまとめてあんしん割最大330円を引いた公式提示額。九電割は別途申込・九州電力契約が条件で最大額前提"
+    },
+    {
+     "fee": 5500,
+     "from_month": 13,
+     "to_month": null,
+     "note": "税込。つづけて割550円＋九電割最大330円適用後の公式提示額。九電割なしの場合は5,830円"
+    }
+   ],
+   "contract_fee": 880,
+   "construction_fee": 43560,
+   "construction_discount": {
+    "monthly_amount": 1210,
+    "months": 36,
+    "discount_start_month": 1,
+    "note": "標準工事費相当割：月額料金から標準工事費分割払い相当額を割引。つづけて割加入時は工事費分割が1,210円×36回のため割引も同額・同期間と解釈。24か月窓内に入る割引は1,210円×24回＝29,040円分で、残り12回分は25か月目以降に発生するため総額には含めない。解約月は割引なし、過去6ヵ月以内にBBIQ利用歴がある場合は対象外",
+    "discount_within_24mo": 29040
+   },
+   "construction_discount_type": "billing_discount_subtracted",
+   "construction_installments": 36,
+   "contract_months": 36,
+   "cancellation_fee": null,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー：最大1,100円/月/回線（税込、プランにより変動）。申込必要。条件はBBIQ＋BBIQ光電話等の『ネット＋電話』セット加入とau対象プラン加入。UQ mobile回線も同一グループ登録対象に含まれる旨公式注記あり"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "福岡県",
+     "佐賀県",
+     "長崎県",
+     "熊本県",
+     "大分県",
+     "宮崎県",
+     "鹿児島県"
+    ],
+    "area_check_url": "https://www.bbiq.jp/hikari/column/area/kyusyu/"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.bbiq.jp/hikari/internet/price/",
+     "checked": "2026-12-06",
+     "what": "戸建て1ギガ月額（開通月0円/2-12ヵ月2,970円/13ヵ月以降5,500円）、割引内訳、標準工事費43,560円・分割（つづけて割時1,210円×36回）、標準工事費相当割、契約事務手数料880円、つづけて割36ヵ月自動更新・途中解約料の規定、最低利用期間24ヵ月、九州全県対応"
+    },
+    {
+     "url": "https://www.bbiq.jp/hikari/recommend/smartvalue/",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー最大1,100円/月割引、申込必要、ネット＋電話セット条件、最大10回線"
+    },
+    {
+     "url": "https://www.bbiq.jp/hikari/column/area/kyusyu/",
+     "checked": "2026-12-06",
+     "what": "提供エリア九州7県の一部地域、サービスエリアチェックの手順"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "cancellation_fee: 公式は金額を直接提示せず『前月の利用プランの1ヵ月分の月額基本料相当額』（つづけて割途中解約料）および最低利用期間24ヵ月以内の期間内解約料＝1ヵ月分の月額基本料相当額と規定するため、単一金額としては公式確認できず null（基本料6,380円は公式提示額からの逆算であり採用しない）",
+    "construction_discount.discount_start_month: 公式は割引開始月を明示せず、分割払いと同期間に月額から割引される旨のみ確認。1ヵ月目開始は分割払い開始と同時と解釈",
+    "cashback: 公式料金ページに現金キャッシュバックの記載なしのため null。『公式にキャッシュバックなし』の明文は確認できなかった",
+    "monthly_fees の前提: 2〜12ヵ月目の2,970円は申込期限付きキャンペーン（2027/1/28申込まで）と九電グループまとめてあんしん割の最大額（九州電力との契約・別途申込が条件）を含む公式提示額。九電割なしの場合の24か月総額は別途報告書に併記"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 114070,
+    "monthly_average": 4752.9,
+    "basis": "公式提示の申込期限付きキャンペーン価格＋九電割最大額を含む前提。九電割なしの場合は121,660円",
+    "breakdown": {
+     "contract_fee": 880,
+     "monthly_fees_24mo": 98670,
+     "construction_fee": 43560,
+     "construction_discount_24mo": -29040,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true
+  },
+  {
+   "provider": "BBIQ",
+   "plan_name": "1ギガコース マンションタイプ",
+   "housing": "mansion",
+   "monthly_fees": [
+    {
+     "fee": 0,
+     "from_month": 1,
+     "to_month": 1,
+     "note": "開通月無料。税込"
+    },
+    {
+     "fee": 2200,
+     "from_month": 2,
+     "to_month": 12,
+     "note": "税込。公式提示は同一建物内の加入戸数により2,200〜4,070円の幅。feeは最安値（加入戸数最多の場合）。内訳：月額料金割引キャンペーン1,100円（2027/1/28申込まで、開通翌月から11ヵ月）＋ギガスタート割1,100円（開通翌月から11ヵ月）＋九電割110円（マンション）適用後。棟内LAN方式は別料金で2〜12ヵ月目1,980〜3,080円"
+    },
+    {
+     "fee": 4400,
+     "from_month": 13,
+     "to_month": null,
+     "note": "税込。公式提示は4,400〜6,270円の幅。feeは最安値。九電割110円適用後。棟内LAN方式は13ヵ月目以降4,180〜5,280円"
+    }
+   ],
+   "monthly_fees_range_note": "マンションタイプは同一建物内の加入戸数で月額が変動する公式仕様。monthly_fees の fee は公式レンジの最安値を入れており、単一の24か月総額は確定できない（レンジ試算は報告書参照）",
+   "contract_fee": 880,
+   "construction_fee": 43560,
+   "construction_discount": {
+    "monthly_amount": 1815,
+    "months": 24,
+    "discount_start_month": 1,
+    "note": "標準工事費相当割：月額料金から分割払い相当額1,815円×24回を割引し、24か月窓内で工事費全額と相殺。解約月は割引なし。棟内LAN方式の場合は標準工事費自体の請求なし（割引対象外）",
+    "discount_within_24mo": 43560
+   },
+   "construction_discount_type": "billing_discount_subtracted",
+   "construction_installments": 24,
+   "contract_months": 24,
+   "cancellation_fee": null,
+   "cashback": null,
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー：最大1,100円/月/回線（税込、プランにより変動）。申込必要。条件はBBIQ＋BBIQ光電話等の『ネット＋電話』セット加入とau対象プラン加入"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "福岡県",
+     "佐賀県",
+     "長崎県",
+     "熊本県",
+     "大分県",
+     "宮崎県",
+     "鹿児島県"
+    ],
+    "area_check_url": "https://www.bbiq.jp/hikari/column/area/kyusyu/"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.bbiq.jp/hikari/internet/price/",
+     "checked": "2026-12-06",
+     "what": "マンション1ギガ月額レンジ（開通月0円/2-12ヵ月2,200〜4,070円/13ヵ月以降4,400〜6,270円、加入戸数で変動、棟内LAN方式の別料金）、ギガスタート割1,100円・九電割110円、標準工事費43,560円・1,815円×24回分割、標準工事費相当割、契約事務手数料880円、最低利用期間24ヵ月"
+    },
+    {
+     "url": "https://www.bbiq.jp/hikari/recommend/smartvalue/",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー最大1,100円/月割引、申込必要、ネット＋電話セット条件"
+    },
+    {
+     "url": "https://www.bbiq.jp/hikari/column/area/kyusyu/",
+     "checked": "2026-12-06",
+     "what": "提供エリア九州7県の一部地域、サービスエリアチェックの手順"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "monthly_fees: マンションタイプは同一建物内の加入戸数で月額が変動する公式仕様のため単一金額を確定できない。feeには公式レンジの最安値を入れ、レンジ全体はnoteに記載",
+    "cancellation_fee: 公式は『ご利用プランの1ヵ月分の月額基本料相当額』とのみ規定し、マンションは基本料自体が加入戸数で変動するため単一金額を公式確認できず null",
+    "construction_discount.discount_start_month: 公式は開始月を明示せず、分割払いと同期間に月額から割引される旨のみ確認",
+    "cashback: 公式料金ページに現金キャッシュバックの記載なしのため null"
+   ],
+   "calc_blockers": [
+    "monthly_fees が建物の加入戸数で変動（公式レンジ）するため単一の24か月総額は計算不可。最安ケース77,880円〜最高ケース120,890円のレンジ試算のみ可能（報告書参照）"
+   ],
+   "record_status": "final",
+   "listing_status": "listed_range",
+   "listing_note": "レンジ表示で掲載（ユーザー決定 2026-12-06、A案採用）。月額は同一建物内の加入戸数で変動する公式仕様のため、単一の24か月総額ではなく総額レンジ 77,880〜120,890円 を表示する。レンジのため順位付け対象外",
+   "ranking_eligible": false,
+   "calc_24mo_range": {
+    "min_total_24mo": 77880,
+    "max_total_24mo": 120890,
+    "monthly_average_range": [
+     3245.0,
+     5037.1
+    ],
+    "min_case": {
+     "basis": "月額レンジ下限：開通月0円＋2,200円×11＋4,400円×12",
+     "breakdown": {
+      "construction_discount_24mo": -43560,
+      "construction_fee": 43560,
+      "contract_fee": 880,
+      "mandatory_options_24mo": 0,
+      "monthly_fees_24mo": 77000
+     },
+     "total_24mo": 77880
+    },
+    "max_case": {
+     "basis": "月額レンジ上限：開通月0円＋4,070円×11＋6,270円×12",
+     "breakdown": {
+      "construction_discount_24mo": -43560,
+      "construction_fee": 43560,
+      "contract_fee": 880,
+      "mandatory_options_24mo": 0,
+      "monthly_fees_24mo": 120010
+     },
+     "total_24mo": 120890
+    },
+    "basis": "公式料金ページ提示の月額レンジ（開通月0円／2〜12ヵ月目 2,200〜4,070円／13ヵ月目以降 4,400〜6,270円、月額料金割引キャンペーン1,100円＋ギガスタート割1,100円＋九電割110円 適用後）の両端で算出。加入戸数と月額の段階対応表は公式に提示がなく、代表値は置けない。加入戸数は月ごとに変動し得る",
+    "engine": "hikari-mission23 再計算（Mission 22 試算と一致を確認）"
+   }
+  },
+  {
+   "provider": "メガ・エッグ光",
+   "plan_name": "メガ・エッグ 光ベーシック[ホーム]",
+   "housing": "detached",
+   "monthly_fees": [
+    {
+     "fee": 5170,
+     "from_month": 1,
+     "to_month": 24,
+     "note": "基本料金5,720円/月から新規加入割引[2年間]550円/月を引いた適用後料金（公式プランページの標準提示）。税込。別途ブロードバンドユニバーサルサービス料が必要と公式明記（固定額はプランページに表示なし）。公式Web特典適用時の追加割引・無料期間は本レコードの月額には含めていない"
+    },
+    {
+     "fee": 5720,
+     "from_month": 25,
+     "to_month": null,
+     "note": "3年目以降の基本料金（新規加入割引終了後）。税込"
+    }
+   ],
+   "contract_fee": 3300,
+   "construction_fee": 38500,
+   "construction_discount": {
+    "monthly_amount": 1650,
+    "months": 23,
+    "discount_start_month": 2,
+    "note": "新規加入割引[標準工事費相当]。請求割引型：標準工事費の分割請求と同額を月額請求から割引し実質0円。割引額の内訳は請求初月2,200円＋1,650円/月×22ヵ月＝最大38,500円で、全額が24か月窓内（2〜24カ月目）に発生する。申込必要・条件有り。分割払い期間中に途中解約した場合は分割払い残額を一括支払い",
+    "first_discount_amount": 2200,
+    "discount_within_24mo": 38500
+   },
+   "construction_discount_type": "billing_discount_subtracted",
+   "construction_installments": 23,
+   "contract_months": 24,
+   "cancellation_fee": 5720,
+   "cashback": {
+    "amount": 10000,
+    "application_required": true,
+    "timing_months": 1,
+    "conditions_note": "公式Web特典：公式ホームページからの新規申込で光ベーシックを契約し、標準工事費の分割払いを選択することが条件。現在メガ・エッグ利用中（同一世帯・別名義含む）や過去に解約済みの場合は対象外。受取はCASH POSTサービス経由で、案内メール送信日から30日以内に口座登録等の手続きをしないと失効。別特典として基本料金最大3ヵ月無料と他社解約金最大50,000円キャッシュバック（条件付き）があるが、本cashbackは開通後10,000円分のみを記録",
+    "source": "official",
+    "times": 1
+   },
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au / UQ mobile",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auはauスマートバリュー、UQ mobileは自宅セット割（インターネットコース）。いずれも最大1,100円/月・回線（実際の割引額はスマホ側の料金プランにより異なる）。条件はメガ・エッグ 光ネット＋メガ・エッグ 光電話（495円/月～）のセット利用と申込が必要"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "広島県",
+     "岡山県",
+     "山口県",
+     "島根県",
+     "鳥取県"
+    ],
+    "area_check_url": "https://www.megaegg.jp/area_check/article_check.html"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.megaegg.jp/service/fiber/home/",
+     "checked": "2026-12-06",
+     "what": "戸建て[ホーム]の月額（2年目まで5,170円・通常5,720円）、契約事務手数料3,300円、標準工事費38,500円と新規加入割引[標準工事費相当]（初月2,200円＋1,650円×22ヵ月）、2年契約・解約金条件、通信速度1Gbps"
+    },
+    {
+     "url": "https://www.megaegg.jp/benefit/official202510/",
+     "checked": "2026-12-06",
+     "what": "公式Web特典：基本料金最大3ヵ月無料、他社解約金最大50,000円、開通後10,000円キャッシュバック。適用条件と受取方法（CASH POST、30日以内手続き）"
+    },
+    {
+     "url": "https://www.megaegg.jp/agreement/important/pdf/megaegg_important_tokuten202504.pdf",
+     "checked": "2026-12-06",
+     "what": "公式Web特典重要事項説明（別紙）：解約金表（[ホーム]戸建は最大4,620円〜5,720円＝割引適用状況により減額、割引前基本料金1ヵ月分が原則）"
+    },
+    {
+     "url": "https://www.megaegg.jp/agreement/important/pdf/megaegg_important_bb.pdf",
+     "checked": "2026-12-06",
+     "what": "光ベーシック重要事項説明書：標準工事費は一括38,500円または分割23回（初月2,200円＋1,650円×22回）、分割払い・割引は開通月の翌月分より開始"
+    },
+    {
+     "url": "https://www.megaegg.jp/promotion/au_uq/",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー／UQ mobile自宅セット割：最大1,100円(税込)/月割引、光ネット＋光電話のセットと申込が必要、最大10回線"
+    },
+    {
+     "url": "https://www.megaegg.jp/area_check/article_check.html",
+     "checked": "2026-12-06",
+     "what": "公式エリア確認ページ"
+    },
+    {
+     "url": "https://www.megaegg.jp/column/0035.html",
+     "checked": "2026-12-06",
+     "what": "公式コラム：メガ・エッグは中国地方5県で自社回線により提供"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "解約金の確定額: 公式は原則『各種割引前の基本料金1ヵ月分（5,720円）』としつつ、割引適用期間は減額対象とされ時期・適用状況で変わるため、単一の確定額としては確認不可。本レコードには割引前の最大額5,720円を記録",
+    "ブロードバンドユニバーサルサービス料の金額: プランページに別途必要と明記されるが固定額の公式表示を確認できず、必須オプション金額としては計上していない",
+    "工事費割引の開始月の数え方: 公式重要事項説明書では分割払い・割引とも『開通月の翌月から』とされるため、開通月を1ヵ月目としてdiscount_start_month=2と記録"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 127380,
+    "monthly_average": 5307.5,
+    "basis": "現行料金ベース（公式確認分のみ）",
+    "breakdown": {
+     "contract_fee": 3300,
+     "monthly_fees_24mo": 124080,
+     "construction_fee": 38500,
+     "construction_discount_24mo": -38500,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true
+  },
+  {
+   "provider": "メガ・エッグ光",
+   "plan_name": "メガ・エッグ 光ベーシック[マンション]",
+   "housing": "mansion",
+   "monthly_fees": [
+    {
+     "fee": 4070,
+     "from_month": 1,
+     "to_month": null,
+     "note": "基本料金4,070円/月（税込）。[マンション]には新規加入割引[2年間]の適用はなく期間によらず同額。別途ブロードバンドユニバーサルサービス料が必要と公式明記（固定額は表示なし）。物件により[メゾン]で提供される場合があり、その場合は基本料金4,620円から新規加入割引330円を引き2年目まで4,290円/月、3年目以降4,620円/月"
+    }
+   ],
+   "contract_fee": 3300,
+   "construction_fee": 38500,
+   "construction_note": "FTTHタイプの標準工事費。VDSLタイプの場合は標準工事費23,100円（割引は請求初月1,320円＋990円/月×22ヵ月）。LANタイプは工事費なし。本レコードはFTTHを代表値とする",
+   "construction_discount": {
+    "monthly_amount": 1650,
+    "months": 23,
+    "discount_start_month": 2,
+    "note": "FTTHタイプの場合。新規加入割引[標準工事費相当]による請求割引型で実質0円。割引額の内訳は請求初月2,200円＋1,650円/月×22ヵ月＝最大38,500円で、全額が24か月窓内に発生する。分割払い期間中に途中解約した場合は分割払い残額を一括支払い",
+    "first_discount_amount": 2200,
+    "discount_within_24mo": 38500
+   },
+   "construction_discount_type": "billing_discount_subtracted",
+   "construction_installments": 23,
+   "contract_months": 24,
+   "cancellation_fee": 4070,
+   "cashback": {
+    "amount": 10000,
+    "application_required": true,
+    "timing_months": 1,
+    "conditions_note": "公式Web特典：公式ホームページからの新規申込で光ベーシック（[マンション]含む）を契約し、標準工事費の分割払いを選択することが条件。現在メガ・エッグ利用中や過去に解約済みの場合は対象外。受取はCASH POST経由で、案内メール送信日から30日以内に手続きしないと失効。別特典として基本料金最大3ヵ月無料と他社解約金最大50,000円キャッシュバック（条件付き）があるが、本cashbackは開通後10,000円分のみを記録",
+    "source": "official",
+    "times": 1
+   },
+   "mandatory_options": [],
+   "set_discount": {
+    "carrier": "au / UQ mobile",
+    "monthly_discount_per_line": 1100,
+    "max_lines": 10,
+    "note": "auスマートバリュー／UQ mobile自宅セット割：最大1,100円/月・回線。条件は光ネット＋光電話（495円/月～）のセット利用と申込。一部の集合住宅は対象外との公式注記あり"
+   },
+   "area": {
+    "type": "regional",
+    "regions": [
+     "広島県",
+     "岡山県",
+     "山口県",
+     "島根県",
+     "鳥取県"
+    ],
+    "area_check_url": "https://www.megaegg.jp/area_check/article_check.html"
+   },
+   "network_type": "own",
+   "speed": "1G",
+   "provider_fee_included": true,
+   "sources": [
+    {
+     "url": "https://www.megaegg.jp/service/fiber/mansion/",
+     "checked": "2026-12-06",
+     "what": "集合住宅[マンション]の月額4,070円、[メゾン]の月額、契約事務手数料3,300円、標準工事費（FTTH 38,500円／VDSL 23,100円、LANタイプは工事費なし）、2年契約・解約金条件"
+    },
+    {
+     "url": "https://www.megaegg.jp/benefit/official202510/",
+     "checked": "2026-12-06",
+     "what": "公式Web特典：基本料金最大3ヵ月無料、他社解約金最大50,000円、開通後10,000円キャッシュバック。適用条件と受取方法"
+    },
+    {
+     "url": "https://www.megaegg.jp/agreement/important/pdf/megaegg_important_tokuten202504.pdf",
+     "checked": "2026-12-06",
+     "what": "公式Web特典重要事項説明（別紙）：解約金表で[マンション]は最大4,070円"
+    },
+    {
+     "url": "https://www.megaegg.jp/agreement/important/pdf/megaegg_important_bb.pdf",
+     "checked": "2026-12-06",
+     "what": "光ベーシック重要事項説明書：FTTH／VDSLの標準工事費と分割23回・割引は開通月の翌月から。一部の集合住宅では最大概ね100Mbpsの場合がある旨の記載"
+    },
+    {
+     "url": "https://www.megaegg.jp/promotion/au_uq/",
+     "checked": "2026-12-06",
+     "what": "auスマートバリュー／UQ mobile自宅セット割：最大1,100円(税込)/月割引、一部の集合住宅は対象外"
+    },
+    {
+     "url": "https://www.megaegg.jp/area_check/article_check.html",
+     "checked": "2026-12-06",
+     "what": "公式エリア確認ページ（集合住宅は物件により[ホーム]または[メゾン]での提供となる場合がある旨の注記あり）"
+    }
+   ],
+   "last_verified": "2026-12-06",
+   "unverified": [
+    "マンションタイプの確定: 集合住宅では物件・配線方式により[マンション]／[メゾン]／[ホーム]のいずれでの提供になるかが変わり、個別物件での適用タイプはエリア確認をしないと確定できない。本レコードは[マンション]（FTTH）を代表値とし、[メゾン]とVDSLの金額はnoteに併記",
+    "解約金の減額後金額: 公式は原則『各種割引前の基本料金1ヵ月分（4,070円）』とし、でんき割プラス利用時は減額対象とされるため単一確定額としては確認不可。本レコードには割引前の額4,070円を記録",
+    "ブロードバンドユニバーサルサービス料の金額: 固定額の公式表示を確認できず計上していない",
+    "通信速度の建物別上限: プランページでは1Gbpsとされるが、重要事項説明書では一部の集合住宅で最大概ね100Mbpsの場合がある旨の記載があり、個別物件での上限は確認不可"
+   ],
+   "record_status": "final",
+   "calc_24mo": {
+    "total_24mo": 100980,
+    "monthly_average": 4207.5,
+    "basis": "現行料金ベース（公式確認分のみ）",
+    "breakdown": {
+     "contract_fee": 3300,
+     "monthly_fees_24mo": 97680,
+     "construction_fee": 38500,
+     "construction_discount_24mo": -38500,
+     "mandatory_options_24mo": 0
+    },
+    "engine": "hikari-mission22/build (v1 total_definition 準拠)"
+   },
+   "listing_status": "listed",
+   "ranking_eligible": true
+  }
+ ]
+}
