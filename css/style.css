@@ -363,3 +363,13 @@ table.compare tbody tr.top-rank:nth-child(even) { background: #e2ebf3; }
 .cta-btn:hover { background: #094c8c; }
 .ad-note { font-size: 0.85rem; color: #555; margin: 4px 0 24px; }
 .related ul { padding-left: 1.2em; }
+
+/* Mission 48: 解約・残債／エリア別ページ */
+.answer-box { border: 2px solid #0b5cad; border-radius: 8px; padding: 16px 20px; margin: 20px 0; background: #f4f8fc; }
+.answer-box h2 { border: none; padding: 0; margin: 0 0 10px; font-size: 1.1rem; }
+table.compare tr.free-row td { background: #e9f5ec; }
+table.compare tr.regional-row td { background: #fff7e6; }
+.related-links { margin-top: 36px; }
+.related-links ul { padding-left: 1.2em; }
+table.compare.narrow { width: auto; min-width: 300px; }
+table.compare.narrow td:first-child { text-align: left; }
