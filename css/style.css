@@ -448,3 +448,6 @@ td.carrier .provider-head { align-items: flex-start; }
 .rank-card .brand-name { color: var(--brand, inherit); }
 .brand-logo-img { height: 34px; width: auto; max-width: 180px; object-fit: contain; vertical-align: middle; }
 .brand-logo-img.sm { height: 24px; max-width: 120px; }
+
+.affiliate-footnote { font-size: .85rem; color: #444; background: #f7fafc; border: 1px solid #d7e2ec; border-radius: 8px; padding: 10px 14px; margin: 16px 0; }
+td.aff-mark { text-align: center; white-space: nowrap; }
