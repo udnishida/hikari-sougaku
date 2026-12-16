@@ -373,3 +373,78 @@ table.compare tr.regional-row td { background: #fff7e6; }
 .related-links ul { padding-left: 1.2em; }
 table.compare.narrow { width: auto; min-width: 300px; }
 table.compare.narrow td:first-child { text-align: left; }
+
+/* ===== デザイン改善（2026-12-16 提案） ===== */
+.site-header { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.site-header .wrap { padding-top: 8px; padding-bottom: 8px; }
+.site-name { margin: 0; }
+@media (max-width: 640px) {
+  .site-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .site-nav a { white-space: nowrap; }
+}
+.trust-chip { display: inline-block; background: #eef3f8; border: 1px solid #cfdde9; border-radius: 999px; padding: 3px 12px; font-size: .82rem; color: #33506b; margin: 2px 0 10px; }
+table.compare tbody tr:nth-child(even) { background: #f7fafc; }
+table.compare tbody tr:hover { background: #eef5fb; }
+table.compare td.total { font-size: 1.05rem; color: #0b5cad; }
+table.compare td { padding: 7px 8px; }
+.cta-btn { display: inline-block; background: #0b5cad; color: #fff !important; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cta-btn:hover { background: #094e92; }
+.cta-btn.outline { background: #fff; color: #0b5cad !important; border: 1.5px solid #0b5cad; }
+.cta-btn.outline:hover { background: #eef5fb; }
+.pr-tag { display: inline-block; background: #f39c12; color: #fff; font-size: .68rem; font-weight: 700; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; }
+.top3-cta { margin-top: 10px; }
+.hero-cheapest { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
+.hero-cheapest a { flex: 1 1 200px; background: #f2f8fd; border: 1px solid #cfdde9; border-radius: 10px; padding: 10px 14px; text-decoration: none; color: #1a2b3c; }
+.hero-cheapest .hc-label { font-size: .8rem; color: #33506b; }
+.hero-cheapest .hc-amount { font-size: 1.35rem; font-weight: 700; color: #0b5cad; }
+.rank-cards { display: none; }
+@media (max-width: 640px) {
+  .table-wrap.compare-table { display: none; }
+  .scroll-hint { display: none; }
+  .rank-cards { display: block; }
+  .rank-card { border: 1px solid #d7e2ec; border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; background: #fff; }
+  .rank-card.top-rank { border-color: #0b5cad; background: #f2f8fd; }
+  .rank-card-head { display: flex; align-items: center; gap: 8px; }
+  .rank-card-provider { font-size: 1.05rem; font-weight: 700; }
+  .rank-card-score { margin-left: auto; font-size: .85rem; color: #33506b; }
+  .rank-card-total { font-size: 1.5rem; font-weight: 700; color: #0b5cad; margin: 4px 0 2px; }
+  .rank-card-total small { font-size: .85rem; }
+  .rank-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: .85rem; margin: 6px 0; }
+  .rank-card-grid dt { color: #5a7186; }
+  .rank-card-grid dd { margin: 0; }
+  .rank-card .cta-btn { display: block; text-align: center; margin-top: 8px; }
+  .rank-card-sub { font-size: .8rem; color: #5a7186; margin-top: 6px; }
+}
+
+/* ===== ブランド表現とメリハリ（2026-12-16） ===== */
+.brand-chip { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .8rem; flex: none; letter-spacing: .02em; }
+.brand-chip.lg { width: 40px; height: 40px; font-size: 1rem; border-radius: 10px; }
+.provider-head { display: flex; align-items: center; gap: 8px; }
+.score-bar { height: 6px; background: #e3ecf4; border-radius: 3px; overflow: hidden; margin: 4px 0 2px; }
+.score-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #0b5cad, #3d8fd1); border-radius: 3px; }
+.top3-card { position: relative; }
+.top3-card.rank-1 { border: 2px solid #d4a017; background: linear-gradient(180deg, #fffaf0, #fff); box-shadow: 0 3px 10px rgba(212,160,23,.18); }
+.top3-card.rank-2 { border: 2px solid #9aa7b1; background: linear-gradient(180deg, #f7f9fb, #fff); }
+.top3-card.rank-3 { border: 2px solid #c47b4a; background: linear-gradient(180deg, #fdf6f0, #fff); }
+.rank-badge.rank-1 { background: #d4a017; }
+.rank-badge.rank-2 { background: #8d9aa5; }
+.rank-badge.rank-3 { background: #b56a35; }
+.rank-card.rank-1 { border: 2px solid #d4a017; background: linear-gradient(180deg, #fffaf0, #fff); }
+.rank-card.rank-2 { border: 2px solid #9aa7b1; }
+.rank-card.rank-3 { border: 2px solid #c47b4a; }
+.cheapest-tag { display: inline-block; background: #0a7d42; color: #fff; font-size: .7rem; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+section.top3 { background: #f2f8fd; border: 1px solid #d7e6f2; border-radius: 14px; padding: 14px 16px; }
+h2 { border-left: 5px solid #0b5cad; padding-left: 10px; }
+.conditions { background: #fbfcfe; }
+.rank-card-total { font-size: 1.65rem; }
+td.carrier .provider-head { align-items: flex-start; }
+
+/* brand identity accents (logo variant) */
+.top3-card { border-top: 5px solid var(--brand, #0b5cad); }
+.rank-card { border-left: 5px solid var(--brand, #0b5cad); }
+.score-bar > span { background: var(--brand, linear-gradient(90deg, #0b5cad, #3d8fd1)); }
+.brand-wordmark { font-weight: 900; font-size: 1.25rem; letter-spacing: .01em; color: var(--brand, #123); }
+.rank-card-provider.brand-name, .brand-name { font-weight: 800; }
+.rank-card .brand-name { color: var(--brand, inherit); }
+.brand-logo-img { height: 34px; width: auto; max-width: 180px; object-fit: contain; vertical-align: middle; }
+.brand-logo-img.sm { height: 24px; max-width: 120px; }
