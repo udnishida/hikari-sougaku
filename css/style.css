@@ -518,3 +518,9 @@ details.table-fold > summary { cursor: pointer; font-weight: 700; color: #0b3d6e
 .rank-caption { font-size: .85rem; color: #33506b; margin: 6px 0 0; }
 
 .pr-disclosure { font-size: .85rem; color: #33506b; background: #f7fafc; border: 1px solid #d7e2ec; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+
+.conclusion-line { font-size: 1.02rem; margin: 8px 0 4px; }
+.trust-line { font-size: .85rem; color: #33506b; margin: 6px 0; }
+.card-grid .rank-card.rank-2.top-rank, .card-grid .rank-card.rank-3.top-rank { border-color: #c9d4e0; }
+.rank-badge.rank-2, .rank-badge.rank-3 { background: #8a97a5; }
+.card-grid .rank-card { padding: 16px 18px; }
