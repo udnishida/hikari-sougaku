@@ -518,6 +518,7 @@ details.table-fold > summary { cursor: pointer; font-weight: 700; color: #0b3d6e
 .rank-caption { font-size: .85rem; color: #33506b; margin: 6px 0 0; }
 
 .pr-disclosure { font-size: .85rem; color: #33506b; background: #f7fafc; border: 1px solid #d7e2ec; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+.top-guide { font-size: .9rem; color: #444; margin: 6px 0 12px; }
 
 .conclusion-line { font-size: 1.02rem; margin: 8px 0 4px; }
 .trust-line { font-size: .85rem; color: #33506b; margin: 6px 0; }
