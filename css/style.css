@@ -527,3 +527,8 @@ details.table-fold > summary { cursor: pointer; font-weight: 700; color: #0b3d6e
 .conditions h2 { color: #444; }
 .note-link { color: #6f7a85; text-decoration: underline dotted; text-underline-offset: 2px; }
 .note-link:hover { color: #0b5cad; }
+
+/* ランキング前の説明はプルダウンに畳む（2026-12-21） */
+.top-fold { margin: 8px 0 14px; }
+.top-fold > summary { cursor: pointer; color: #33506b; font-size: .92rem; padding: 6px 0; }
+.top-fold .top-guide, .top-fold .rank-caption { color: #444; }
