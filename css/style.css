@@ -20,12 +20,12 @@ h1 { font-size: 1.6rem; line-height: 1.4; border-bottom: 1px solid #ddd; padding
 h2 { font-size: 1.25rem; margin-top: 2em; border-left: 4px solid #0b5cad; padding-left: 8px; }
 h3 { font-size: 1.05rem; margin-top: 1.5em; }
 blockquote {
-  margin: 16px 0; padding: 12px 16px;
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 4px;
+  margin: 16px 0; padding: 4px 0 4px 16px;
+  border-left: 3px solid #d5e0ea; color: #333;
 }
 .conditions {
-  background: #f7f7f7; border: 1px solid #ddd; border-radius: 4px;
-  padding: 12px 20px; margin: 20px 0;
+  border-top: 1px solid #e3e9ef;
+  padding: 16px 0 0; margin: 28px 0 0;
 }
 .conditions h2 { border: none; padding: 0; margin: 0 0 8px; font-size: 1.05rem; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -78,8 +78,7 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
 .home .hero h1 .accent { color: #0b5cad; }
 .home .hero .lead { color: #444; max-width: 820px; }
 .home .hero-points {
-  list-style: none; margin: 20px 0 0; padding: 16px 20px;
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 8px;
+  list-style: none; margin: 20px 0 0; padding: 0;
 }
 .home .hero-points li { position: relative; padding-left: 26px; font-weight: 600; margin: 6px 0; }
 .home .hero-points li::before {
@@ -88,9 +87,9 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
   box-shadow: inset 0 0 0 3.5px #fff; outline: 1.5px solid #0b5cad;
 }
 .home .note-box {
-  margin: 24px 0 0; padding: 12px 16px;
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 4px;
-  font-size: .95rem;
+  margin: 24px 0 0; padding: 12px 0 0;
+  border-top: 1px solid #e3e9ef;
+  font-size: .95rem; color: #444;
 }
 .home .note-box p { margin: 0 0 8px; }
 .home .note-box p:last-child { margin-bottom: 0; }
@@ -123,14 +122,13 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
 }
 .card-note {
   font-size: .9rem; color: #444; line-height: 1.75;
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 6px;
-  margin: 12px 0 0; padding: 10px 12px;
+  margin: 12px 0 0; padding: 0;
 }
 .card-link { margin-top: auto; padding-top: 16px; font-size: .92rem; font-weight: 700; color: #0b5cad; }
 .card-link::after { content: " →"; }
 
 /* 比較条件ボックス（比較ページの .conditions とは別部品） */
-.home .cond-box { border: 1px solid #cfd9e2; border-radius: 10px; padding: 4px 20px; margin-top: 20px; }
+.home .cond-box { border-top: 1px solid #e3e9ef; padding: 4px 0; margin-top: 20px; }
 .home .cond-box dl { margin: 0; }
 .home .cond-box .row {
   display: grid; grid-template-columns: 150px 1fr; gap: 4px 16px;
@@ -144,8 +142,7 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
 /* 計算式。項（.f-term）を inline-block + nowrap にし、改行は
    項と項の間（演算子の位置）でのみ起きるようにする。 */
 .home .formula {
-  background: #eef4fa; border: 1px solid #cfd9e2; border-radius: 10px;
-  text-align: center; padding: 24px 16px; margin: 20px 0 0;
+  text-align: center; padding: 16px 8px; margin: 20px 0 0;
   font-size: 1.15rem; font-weight: 700; line-height: 1.9;
   font-variant-numeric: tabular-nums;
 }
@@ -184,8 +181,8 @@ h1 { border-bottom: none; }
    比較ページの .conditions を、トップの .cond-box と同じ
    白地・枠・角丸の見た目に寄せる。 */
 .conditions {
-  background: #fff; border: 1px solid #cfd9e2; border-radius: 10px;
-  padding: 16px 20px;
+  border-top: 1px solid #e3e9ef;
+  padding: 16px 0 0;
 }
 
 /* --- 比較表以外の表の体裁（課題D） ---
@@ -202,8 +199,7 @@ table:not(.compare) thead th { background: #eef3f8; }
 /* --- 計算式ボックスの共通化（課題D・F） ---
    トップページの .formula と同じ体裁を、計算方法ページでも使う。 */
 .formula {
-  background: #eef4fa; border: 1px solid #cfd9e2; border-radius: 10px;
-  text-align: center; padding: 24px 16px; margin: 20px 0;
+  text-align: center; padding: 16px 8px; margin: 20px 0;
   font-size: 1.15rem; font-weight: 700; line-height: 1.9;
   font-variant-numeric: tabular-nums;
 }
@@ -212,8 +208,7 @@ table:not(.compare) thead th { background: #eef3f8; }
 
 /* --- 目次（課題F：計算方法ページ） --- */
 .toc {
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 8px;
-  padding: 12px 20px; margin: 20px 0; font-size: .95rem;
+  padding: 0; margin: 20px 0; font-size: .95rem;
 }
 .toc .toc-title { font-weight: 700; margin: 0 0 6px; }
 .toc ul { margin: 6px 0; padding-left: 22px; }
@@ -321,8 +316,8 @@ table.compare th:last-child, table.compare td:last-child { white-space: nowrap; 
    .home .note-box と同じ見た目を、比較ページ等でも使える汎用部品として定義。
    金額・順位・データは不変（表示部品の追加のみ）。 */
 .note-box {
-  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 8px;
-  padding: 14px 18px; margin: 20px 0;
+  border-top: 1px solid #e3e9ef;
+  padding: 14px 0 0; margin: 28px 0 0;
 }
 .note-box h3 { margin-top: 0; }
 .note-box .range-total { font-size: 1.05rem; }
@@ -365,7 +360,7 @@ table.compare tbody tr.top-rank:nth-child(even) { background: #e2ebf3; }
 .related ul { padding-left: 1.2em; }
 
 /* Mission 48: 解約・残債／エリア別ページ */
-.answer-box { border: 2px solid #0b5cad; border-radius: 8px; padding: 16px 20px; margin: 20px 0; background: #f4f8fc; }
+.answer-box { padding: 0; margin: 20px 0; }
 .answer-box h2 { border: none; padding: 0; margin: 0 0 10px; font-size: 1.1rem; }
 table.compare tr.free-row td { background: #e9f5ec; }
 table.compare tr.regional-row td { background: #fff7e6; }
@@ -517,7 +512,7 @@ details.table-fold > summary { cursor: pointer; font-weight: 700; color: #0b3d6e
 
 .rank-caption { font-size: .85rem; color: #33506b; margin: 6px 0 0; }
 
-.pr-disclosure { font-size: .85rem; color: #33506b; background: #f7fafc; border: 1px solid #d7e2ec; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+.pr-disclosure { font-size: .85rem; color: #6f7a85; margin: 10px 0; }
 .top-guide { font-size: .9rem; color: #444; margin: 6px 0 12px; }
 
 .conclusion-line { font-size: 1.02rem; margin: 8px 0 4px; }
@@ -525,3 +520,10 @@ details.table-fold > summary { cursor: pointer; font-weight: 700; color: #0b3d6e
 .card-grid .rank-card.rank-2.top-rank, .card-grid .rank-card.rank-3.top-rank { border-color: #c9d4e0; }
 .rank-badge.rank-2, .rank-badge.rank-3 { background: #8a97a5; }
 .card-grid .rank-card { padding: 16px 18px; }
+
+/* 注釈・条件・出典は薄いグレーで末尾に（2026-12-21 大原則） */
+.conditions, .affiliate-footnote, .note-box, .home .note-box, .card-note { color: #6f7a85; }
+.conditions a, .affiliate-footnote a, .note-box a { color: #6f7a85; }
+.conditions h2 { color: #444; }
+.note-link { color: #6f7a85; text-decoration: underline dotted; text-underline-offset: 2px; }
+.note-link:hover { color: #0b5cad; }
